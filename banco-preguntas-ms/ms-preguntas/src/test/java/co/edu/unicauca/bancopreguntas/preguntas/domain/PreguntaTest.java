@@ -129,6 +129,31 @@ class PreguntaTest {
     }
 
     @Test
+    @DisplayName("HU-6: la pregunta nace en la version 1 y el reenvio tras un rechazo crea la version 2")
+    void versionMejorada() {
+        Pregunta pregunta = PreguntaMother.valida().construir();
+        assertEquals(1, pregunta.getVersion());
+        assertFalse(pregunta.esVersionMejorada());
+
+        pregunta.enviarARevision();
+        pregunta.asignarRevisores(List.of("revisor1", "revisor2"));
+        assertEquals(1, pregunta.getVersion());
+        pregunta.rechazar();
+        pregunta.enviarARevision();
+
+        assertEquals(2, pregunta.getVersion());
+        assertTrue(pregunta.esVersionMejorada());
+        assertTrue(pregunta.getRevisores().isEmpty());
+        assertEquals(2, pregunta.aBuilder().construir().getVersion());
+    }
+
+    @Test
+    @DisplayName("HU-6: el builder no acepta versiones menores que 1")
+    void versionMinima() {
+        assertEquals(1, PreguntaMother.valida().version(0).construir().getVersion());
+    }
+
+    @Test
     @DisplayName("Una pregunta Aprobada es un estado terminal")
     void aprobadaEsTerminal() {
         Pregunta pregunta = PreguntaMother.valida().construir();

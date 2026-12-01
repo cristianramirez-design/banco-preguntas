@@ -34,6 +34,8 @@ public class Pregunta {
     private IEstadoPregunta estado;
     private LocalDateTime fechaEnvioRevision;
     private final List<String> revisores;
+    /** HU-6: numero de version. Sube cada vez que el autor reenvia una version mejorada de una pregunta rechazada. */
+    private int version;
 
     private Pregunta(Builder builder) {
         this.id = builder.id;
@@ -52,6 +54,7 @@ public class Pregunta {
         this.estado = builder.estado;
         this.fechaEnvioRevision = builder.fechaEnvioRevision;
         this.revisores = new ArrayList<>(builder.revisores);
+        this.version = builder.version;
     }
 
     // ------------------------------------------------------------------
@@ -60,8 +63,19 @@ public class Pregunta {
 
     /** HU-2: el autor envia su pregunta a revision. */
     public void enviarARevision() {
+        boolean esVersionMejorada = this.estado == EstadosPregunta.rechazada();
         this.estado = this.estado.enviarARevision();
         this.fechaEnvioRevision = LocalDateTime.now();
+        if (esVersionMejorada) {
+            // HU-6: la pregunta corregida vuelve a revision como una version nueva
+            this.version++;
+            this.revisores.clear();
+        }
+    }
+
+    /** HU-6: indica si esta pregunta ya paso por al menos un rechazo y fue corregida. */
+    public boolean esVersionMejorada() {
+        return version > 1;
     }
 
     /** HU-4: el administrador asigna revisores y la pregunta pasa a En revision. */
@@ -186,6 +200,10 @@ public class Pregunta {
         return List.copyOf(revisores);
     }
 
+    public int getVersion() {
+        return version;
+    }
+
     /** Builder precargado con los datos de esta pregunta, para editarla (HU-3, CA4). */
     public Builder aBuilder() {
         return new Builder()
@@ -204,7 +222,8 @@ public class Pregunta {
                 .fechaCreacion(fechaCreacion)
                 .estado(estado)
                 .fechaEnvioRevision(fechaEnvioRevision)
-                .revisores(revisores);
+                .revisores(revisores)
+                .version(version);
     }
 
     @Override
@@ -234,6 +253,7 @@ public class Pregunta {
         private IEstadoPregunta estado = EstadosPregunta.borrador();
         private LocalDateTime fechaEnvioRevision;
         private List<String> revisores = new ArrayList<>();
+        private int version = 1;
 
         public Builder id(String id) {
             this.id = id;
@@ -334,6 +354,11 @@ public class Pregunta {
 
         public Builder revisores(List<String> revisores) {
             this.revisores = new ArrayList<>(revisores);
+            return this;
+        }
+
+        public Builder version(int version) {
+            this.version = Math.max(1, version);
             return this;
         }
 

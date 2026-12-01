@@ -60,6 +60,9 @@ public class PreguntaJpaEntity {
     @Column(name = "revisor_login")
     private List<String> revisores = new ArrayList<>();
 
+    /** HU-6: version de la pregunta (nulo en filas anteriores al tercer corte = version 1). */
+    private Integer numeroVersion;
+
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
     public String getCodigo() { return codigo; }
@@ -92,4 +95,6 @@ public class PreguntaJpaEntity {
     public void setFechaEnvioRevision(LocalDateTime fechaEnvioRevision) { this.fechaEnvioRevision = fechaEnvioRevision; }
     public List<String> getRevisores() { return revisores; }
     public void setRevisores(List<String> revisores) { this.revisores = revisores; }
+    public Integer getNumeroVersion() { return numeroVersion; }
+    public void setNumeroVersion(Integer numeroVersion) { this.numeroVersion = numeroVersion; }
 }

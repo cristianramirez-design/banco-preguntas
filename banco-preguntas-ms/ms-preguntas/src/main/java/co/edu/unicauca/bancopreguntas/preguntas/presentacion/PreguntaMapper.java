@@ -43,7 +43,8 @@ public final class PreguntaMapper {
                 p.getAutorLogin(), p.getFechaCreacion(), p.getFechaEnvioRevision(),
                 new PreguntaResponse.EstadoResponse(p.getEstado().getNombre(),
                         p.getEstado().getColorHex(), p.esEditable()),
-                p.getRevisores());
+                p.getRevisores(),
+                p.getVersion());
     }
 
     private static NivelDificultad nivel(String valor) {

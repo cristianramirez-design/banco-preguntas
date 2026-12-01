@@ -111,7 +111,8 @@ public class PreguntaService implements IPreguntaService {
                 pregunta.getTema(),
                 pregunta.getCompetencia(),
                 pregunta.getAutorLogin(),
-                pregunta.getFechaEnvioRevision()));
+                pregunta.getFechaEnvioRevision(),
+                pregunta.getVersion()));
         return pregunta;
     }
 

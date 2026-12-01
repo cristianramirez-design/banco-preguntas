@@ -1,6 +1,7 @@
 package co.edu.unicauca.bancopreguntas.usuarios.domain.servicio;
 
 import co.edu.unicauca.bancopreguntas.usuarios.domain.excepcion.UsuarioNoEncontradoException;
+import co.edu.unicauca.bancopreguntas.usuarios.domain.excepcion.UsuarioYaExisteException;
 import co.edu.unicauca.bancopreguntas.usuarios.domain.model.Rol;
 import co.edu.unicauca.bancopreguntas.usuarios.domain.model.Usuario;
 import co.edu.unicauca.bancopreguntas.usuarios.domain.repositorio.IUsuarioRepositorio;
@@ -34,11 +35,22 @@ public class UsuarioService {
     }
 
     /**
-     * Inicio de sesion simplificado para el proyecto de curso: basta con un login existente.
-     * La autenticacion con contrasena y JWT queda para el siguiente corte.
+     * Perfil del usuario que ya se autentico. La autenticacion (contrasena) la hace Keycloak y el
+     * API Gateway valida el token JWT; aqui solo se devuelven nombre, correo y roles del perfil.
      */
     public Usuario iniciarSesion(String login) {
         return obtener(login);
+    }
+
+    /** Registra el perfil de un usuario creado en Keycloak (lo usa el administrador por Postman). */
+    public Usuario registrar(Usuario usuario) {
+        if (usuario.getEmail() == null || usuario.getEmail().isBlank() || !usuario.getEmail().contains("@")) {
+            throw new IllegalArgumentException("El correo del usuario no es valido.");
+        }
+        if (repositorio.buscarPorLogin(usuario.getLogin()).isPresent()) {
+            throw new UsuarioYaExisteException(usuario.getLogin());
+        }
+        return repositorio.guardar(usuario);
     }
 
     /** Registra los usuarios de prueba si la base esta vacia. */

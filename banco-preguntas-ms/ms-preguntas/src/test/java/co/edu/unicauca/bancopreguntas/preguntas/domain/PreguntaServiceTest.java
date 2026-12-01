@@ -313,6 +313,25 @@ class PreguntaServiceTest {
         assertEquals(EstadosPregunta.pendienteRevision().getNombre(),
                 repositorio.buscarPorId(pregunta.getId()).orElseThrow().getEstado().getNombre());
         assertEquals(2, publicador.publicados.size());
+        // HU-6: el reenvio es la version 2 y el evento lo informa
+        assertEquals(2, repositorio.buscarPorId(pregunta.getId()).orElseThrow().getVersion());
+        assertEquals(1, publicador.publicados.get(0).version());
+        assertEquals(2, publicador.publicados.get(1).version());
+    }
+
+    @Test
+    @DisplayName("HU-6: editar la version mejorada conserva el numero de version")
+    void edicionConservaVersion() {
+        Pregunta pregunta = servicio.crear(PreguntaMother.valida().autorLogin("autor1").construir());
+        assertEquals(1, pregunta.getVersion());
+        servicio.enviarARevision(pregunta.getId(), "autor1");
+        servicio.marcarEnRevision(pregunta.getId(), List.of("revisor1"));
+        servicio.registrarResultadoRevision(pregunta.getId(), false);
+
+        Pregunta corregida = servicio.actualizar(
+                pregunta.aBuilder().subtema("Medidas de dispersion").construir(), "autor1");
+        assertEquals(1, corregida.getVersion());
+        assertEquals("Medidas de dispersion", corregida.getSubtema());
     }
 
     @Test

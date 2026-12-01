@@ -82,6 +82,7 @@ public class PreguntaRepositorioJpaAdapter implements IPreguntaRepository {
         e.setEstado(p.getEstado().getNombre());
         e.setFechaEnvioRevision(p.getFechaEnvioRevision());
         e.setRevisores(new ArrayList<>(p.getRevisores()));
+        e.setNumeroVersion(p.getVersion());
         return e;
     }
 
@@ -107,6 +108,7 @@ public class PreguntaRepositorioJpaAdapter implements IPreguntaRepository {
                 .estado(EstadosPregunta.porNombre(e.getEstado()))
                 .fechaEnvioRevision(e.getFechaEnvioRevision())
                 .revisores(new ArrayList<>(e.getRevisores()))
+                .version(e.getNumeroVersion() == null ? 1 : e.getNumeroVersion())
                 .construir();
     }
 }

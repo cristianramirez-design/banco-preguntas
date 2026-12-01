@@ -4,8 +4,11 @@ import co.edu.unicauca.bancopreguntas.usuarios.domain.model.Rol;
 import co.edu.unicauca.bancopreguntas.usuarios.domain.model.Usuario;
 import co.edu.unicauca.bancopreguntas.usuarios.domain.repositorio.IUsuarioRepositorio;
 import co.edu.unicauca.bancopreguntas.usuarios.domain.servicio.UsuarioService;
+import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.servers.Server;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -40,9 +43,13 @@ public class ConfiguracionDominio {
         return new OpenAPI()
                 // URL relativa: "Try it out" funciona igual desde el gateway (8080) o desde el servicio
                 .addServersItem(new Server().url("/").description("Servidor actual"))
+                // Seguridad: el boton Authorize de Swagger recibe el token JWT emitido por Keycloak
+                .components(new Components().addSecuritySchemes("bearer-jwt", new SecurityScheme()
+                        .type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")))
+                .addSecurityItem(new SecurityRequirement().addList("bearer-jwt"))
                 .info(new Info()
                 .title("ms-usuarios - Gestion de Usuarios")
-                .version("2.0")
+                .version("3.0")
                 .description("Usuarios, roles e inicio de sesion del Banco de Preguntas Saber Pro."));
     }
 }

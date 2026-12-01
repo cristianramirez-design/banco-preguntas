@@ -7,8 +7,11 @@ import co.edu.unicauca.bancopreguntas.preguntas.domain.servicio.IPublicadorEvent
 import co.edu.unicauca.bancopreguntas.preguntas.domain.servicio.PreguntaService;
 import co.edu.unicauca.bancopreguntas.preguntas.domain.validacion.IValidadorPregunta;
 import co.edu.unicauca.bancopreguntas.preguntas.domain.validacion.ValidadorFactory;
+import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.servers.Server;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -38,9 +41,13 @@ public class ConfiguracionDominio {
         return new OpenAPI()
                 // URL relativa: "Try it out" funciona igual desde el gateway (8080) o desde el servicio
                 .addServersItem(new Server().url("/").description("Servidor actual"))
+                // Seguridad: el boton Authorize de Swagger recibe el token JWT emitido por Keycloak
+                .components(new Components().addSecuritySchemes("bearer-jwt", new SecurityScheme()
+                        .type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")))
+                .addSecurityItem(new SecurityRequirement().addList("bearer-jwt"))
                 .info(new Info()
                 .title("ms-preguntas - Gestion de Preguntas")
-                .version("2.0")
+                .version("3.0")
                 .description("Crear, editar, listar y enviar a revision preguntas Saber Pro (HU-1, HU-2, HU-3)."));
     }
 }

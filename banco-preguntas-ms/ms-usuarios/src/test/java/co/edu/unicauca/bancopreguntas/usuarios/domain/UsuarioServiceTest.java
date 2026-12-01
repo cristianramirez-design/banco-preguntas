@@ -1,6 +1,7 @@
 package co.edu.unicauca.bancopreguntas.usuarios.domain;
 
 import co.edu.unicauca.bancopreguntas.usuarios.domain.excepcion.UsuarioNoEncontradoException;
+import co.edu.unicauca.bancopreguntas.usuarios.domain.excepcion.UsuarioYaExisteException;
 import co.edu.unicauca.bancopreguntas.usuarios.domain.model.Rol;
 import co.edu.unicauca.bancopreguntas.usuarios.domain.model.Usuario;
 import co.edu.unicauca.bancopreguntas.usuarios.domain.repositorio.IUsuarioRepositorio;
@@ -88,5 +89,22 @@ class UsuarioServiceTest {
     void cargaInicialUnaVez() {
         servicio.cargarIniciales(List.of(Usuario.de("otro", "Otro", "o@u.co", Rol.AUTOR)));
         assertEquals(4, repositorio.contar());
+    }
+
+    @Test
+    @DisplayName("Registra el perfil de un usuario nuevo creado en Keycloak")
+    void registrar() {
+        servicio.registrar(Usuario.de("Revisor5", "Pedro", "pedro@u.co", Rol.REVISOR));
+        assertEquals("Pedro", servicio.obtener("revisor5").getNombre());
+        assertEquals(5, repositorio.contar());
+    }
+
+    @Test
+    @DisplayName("No registra un login repetido ni un correo invalido")
+    void registrarInvalido() {
+        assertThrows(UsuarioYaExisteException.class,
+                () -> servicio.registrar(Usuario.de("autor1", "Otra", "otra@u.co", Rol.AUTOR)));
+        assertThrows(IllegalArgumentException.class,
+                () -> servicio.registrar(Usuario.de("nuevo", "Nuevo", "sin-arroba", Rol.AUTOR)));
     }
 }

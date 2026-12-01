@@ -19,7 +19,8 @@ public record PreguntaResponse(
         LocalDateTime fechaCreacion,
         LocalDateTime fechaEnvioRevision,
         EstadoResponse estado,
-        List<String> revisores) {
+        List<String> revisores,
+        int version) {
 
     public record OpcionResponse(String texto, boolean correcta) {
     }
