@@ -1,5 +1,6 @@
 package co.edu.unicauca.bancopreguntas.notificaciones.acceso.mensajeria;
 
+import co.edu.unicauca.bancopreguntas.notificaciones.domain.evento.NuevaVersionRecibidaEvento;
 import co.edu.unicauca.bancopreguntas.notificaciones.domain.evento.PreguntaEvaluadaEvento;
 import co.edu.unicauca.bancopreguntas.notificaciones.domain.evento.RevisoresAsignadosEvento;
 import co.edu.unicauca.bancopreguntas.notificaciones.domain.servicio.NotificacionFacade;
@@ -37,6 +38,16 @@ public class EventosRevisionListener {
             LOG.info("Pregunta {} {}: {} correo(s) procesados", evento.codigo(), evento.resultado(), n);
         } catch (RuntimeException e) {
             LOG.error("Error notificando evaluacion de {}: {}", evento.preguntaId(), e.getMessage());
+        }
+    }
+
+    @RabbitListener(queues = RabbitConfig.COLA_NUEVA_VERSION)
+    public void alRecibirNuevaVersion(NuevaVersionRecibidaEvento evento) {
+        try {
+            int n = notificaciones.notificarNuevaVersion(evento).size();
+            LOG.info("Pregunta {} version {}: {} correo(s) procesados", evento.codigo(), evento.version(), n);
+        } catch (RuntimeException e) {
+            LOG.error("Error notificando nueva version de {}: {}", evento.preguntaId(), e.getMessage());
         }
     }
 }

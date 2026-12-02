@@ -11,15 +11,17 @@ import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/** ms-notificaciones solo consume: revision.revisores-asignados y revision.pregunta-evaluada. */
+/** ms-notificaciones solo consume: revision.revisores-asignados, revision.pregunta-evaluada y revision.nueva-version (HU-6). */
 @Configuration
 public class RabbitConfig {
 
     public static final String EXCHANGE = "banco.eventos";
     public static final String RK_REVISORES_ASIGNADOS = "revision.revisores-asignados";
     public static final String RK_PREGUNTA_EVALUADA = "revision.pregunta-evaluada";
+    public static final String RK_NUEVA_VERSION = "revision.nueva-version";
     public static final String COLA_REVISORES_ASIGNADOS = "ms-notificaciones.revisores-asignados";
     public static final String COLA_PREGUNTA_EVALUADA = "ms-notificaciones.pregunta-evaluada";
+    public static final String COLA_NUEVA_VERSION = "ms-notificaciones.nueva-version";
 
     @Bean
     public TopicExchange exchangeEventos() {
@@ -44,6 +46,16 @@ public class RabbitConfig {
     @Bean
     public Binding bindingPreguntaEvaluada(Queue colaPreguntaEvaluada, TopicExchange exchangeEventos) {
         return BindingBuilder.bind(colaPreguntaEvaluada).to(exchangeEventos).with(RK_PREGUNTA_EVALUADA);
+    }
+
+    @Bean
+    public Queue colaNuevaVersion() {
+        return QueueBuilder.durable(COLA_NUEVA_VERSION).build();
+    }
+
+    @Bean
+    public Binding bindingNuevaVersion(Queue colaNuevaVersion, TopicExchange exchangeEventos) {
+        return BindingBuilder.bind(colaNuevaVersion).to(exchangeEventos).with(RK_NUEVA_VERSION);
     }
 
     @Bean

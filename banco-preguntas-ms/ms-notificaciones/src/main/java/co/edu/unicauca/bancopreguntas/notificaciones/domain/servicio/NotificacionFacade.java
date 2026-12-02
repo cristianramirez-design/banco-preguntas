@@ -1,10 +1,12 @@
 package co.edu.unicauca.bancopreguntas.notificaciones.domain.servicio;
 
+import co.edu.unicauca.bancopreguntas.notificaciones.domain.evento.NuevaVersionRecibidaEvento;
 import co.edu.unicauca.bancopreguntas.notificaciones.domain.evento.PreguntaEvaluadaEvento;
 import co.edu.unicauca.bancopreguntas.notificaciones.domain.evento.RevisoresAsignadosEvento;
 import co.edu.unicauca.bancopreguntas.notificaciones.domain.model.Mensaje;
 import co.edu.unicauca.bancopreguntas.notificaciones.domain.model.Notificacion;
 import co.edu.unicauca.bancopreguntas.notificaciones.domain.plantilla.PlantillaNotificacion;
+import co.edu.unicauca.bancopreguntas.notificaciones.domain.plantilla.PlantillaNuevaVersion;
 import co.edu.unicauca.bancopreguntas.notificaciones.domain.plantilla.PlantillaPreguntaEvaluada;
 import co.edu.unicauca.bancopreguntas.notificaciones.domain.plantilla.PlantillaRevisoresAsignados;
 import co.edu.unicauca.bancopreguntas.notificaciones.domain.puerto.IDirectorioUsuarios;
@@ -25,6 +27,7 @@ public class NotificacionFacade {
 
     private final PlantillaNotificacion<RevisoresAsignadosEvento> plantillaAsignacion;
     private final PlantillaNotificacion<PreguntaEvaluadaEvento> plantillaEvaluacion;
+    private final PlantillaNotificacion<NuevaVersionRecibidaEvento> plantillaNuevaVersion;
     private final IDirectorioUsuarios directorio;
     private final IServicioEmail email;
     private final INotificacionRepositorio historial;
@@ -32,6 +35,7 @@ public class NotificacionFacade {
     public NotificacionFacade(IDirectorioUsuarios directorio, IServicioEmail email, INotificacionRepositorio historial) {
         this.plantillaAsignacion = new PlantillaRevisoresAsignados();
         this.plantillaEvaluacion = new PlantillaPreguntaEvaluada();
+        this.plantillaNuevaVersion = new PlantillaNuevaVersion();
         this.directorio = directorio;
         this.email = email;
         this.historial = historial;
@@ -43,6 +47,11 @@ public class NotificacionFacade {
 
     public List<Notificacion> notificarPreguntaEvaluada(PreguntaEvaluadaEvento evento) {
         return enviarTodos(plantillaEvaluacion.generar(evento));
+    }
+
+    /** HU-6: el autor envio una version mejorada de una pregunta rechazada. */
+    public List<Notificacion> notificarNuevaVersion(NuevaVersionRecibidaEvento evento) {
+        return enviarTodos(plantillaNuevaVersion.generar(evento));
     }
 
     public List<Notificacion> historial(String destinatarioLogin) {

@@ -3,7 +3,7 @@ package co.edu.unicauca.bancopreguntas.revision.domain;
 import co.edu.unicauca.bancopreguntas.revision.domain.excepcion.RecursoNoEncontradoException;
 import co.edu.unicauca.bancopreguntas.revision.domain.excepcion.ReglaNegocioException;
 import co.edu.unicauca.bancopreguntas.revision.domain.model.Revision;
-import co.edu.unicauca.bancopreguntas.revision.domain.servicio.AsignacionService;
+import co.edu.unicauca.bancopreguntas.revision.aplicacion.servicio.AsignacionService;
 import co.edu.unicauca.bancopreguntas.revision.util.Dobles;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

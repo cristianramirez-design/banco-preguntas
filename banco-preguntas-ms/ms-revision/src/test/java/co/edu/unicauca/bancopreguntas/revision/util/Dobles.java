@@ -1,15 +1,16 @@
 package co.edu.unicauca.bancopreguntas.revision.util;
 
 import co.edu.unicauca.bancopreguntas.revision.domain.evento.PreguntaEnviadaARevisionEvento;
+import co.edu.unicauca.bancopreguntas.revision.domain.evento.NuevaVersionRecibidaEvento;
 import co.edu.unicauca.bancopreguntas.revision.domain.evento.PreguntaEvaluadaEvento;
 import co.edu.unicauca.bancopreguntas.revision.domain.evento.RevisoresAsignadosEvento;
 import co.edu.unicauca.bancopreguntas.revision.domain.model.PreguntaPendiente;
 import co.edu.unicauca.bancopreguntas.revision.domain.model.Revision;
-import co.edu.unicauca.bancopreguntas.revision.domain.puerto.IDirectorioUsuarios;
-import co.edu.unicauca.bancopreguntas.revision.domain.puerto.IPreguntaPendienteRepositorio;
-import co.edu.unicauca.bancopreguntas.revision.domain.puerto.IPublicadorEventos;
-import co.edu.unicauca.bancopreguntas.revision.domain.puerto.IRevisionRepositorio;
-import co.edu.unicauca.bancopreguntas.revision.domain.puerto.UsuarioInfo;
+import co.edu.unicauca.bancopreguntas.revision.aplicacion.puerto.salida.IDirectorioUsuarios;
+import co.edu.unicauca.bancopreguntas.revision.aplicacion.puerto.salida.IPreguntaPendienteRepositorio;
+import co.edu.unicauca.bancopreguntas.revision.aplicacion.puerto.salida.IPublicadorEventos;
+import co.edu.unicauca.bancopreguntas.revision.aplicacion.puerto.salida.IRevisionRepositorio;
+import co.edu.unicauca.bancopreguntas.revision.aplicacion.puerto.salida.UsuarioInfo;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -106,6 +107,12 @@ public final class Dobles {
 
         public void preguntaEvaluada(PreguntaEvaluadaEvento e) {
             evaluaciones.add(e);
+        }
+
+        public final List<NuevaVersionRecibidaEvento> nuevasVersiones = new ArrayList<>();
+
+        public void nuevaVersionRecibida(NuevaVersionRecibidaEvento e) {
+            nuevasVersiones.add(e);
         }
     }
 }

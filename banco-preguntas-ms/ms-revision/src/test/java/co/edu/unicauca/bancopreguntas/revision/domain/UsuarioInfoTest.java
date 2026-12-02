@@ -1,6 +1,6 @@
 package co.edu.unicauca.bancopreguntas.revision.domain;
 
-import co.edu.unicauca.bancopreguntas.revision.domain.puerto.UsuarioInfo;
+import co.edu.unicauca.bancopreguntas.revision.aplicacion.puerto.salida.UsuarioInfo;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
